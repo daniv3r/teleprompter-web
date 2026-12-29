@@ -77,7 +77,8 @@ The second command must pass before publication. Keep these inputs reviewed and 
 - Final HTTPS marketing, support, and privacy URLs, then refresh the snapshot. Keep `support.html`
   and `privacy.html` paths under the chosen Pages project base path.
 - Hosting provider, actual hosting request-log handling, support-message retention, analytics retention (`analytics_retention`,
-  shown as `[PERIOD]` while empty), and policy date.
+  shown as `[PERIOD]` while empty), and policy date. `policy_date` stays empty, which blocks publication,
+  until the date of publication of changed text is set.
   Do not invent a hosting retention period or treat it as controlled by this website.
 - `privacy_approved` records owner policy approval; app verification evidence remains separate.
 - Per-asset and per-frame `publication_ready`, plus `screenshots_approved`, after publication review.

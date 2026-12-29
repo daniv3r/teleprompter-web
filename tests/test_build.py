@@ -18,7 +18,8 @@ class WebsiteBuildTests(unittest.TestCase):
         shutil.copytree(SOURCE, self.web, ignore=shutil.ignore_patterns('.git', 'build', '__pycache__', '.venv', '.site-*', '.DS_Store'))
         # Keep tests independent of future approval or store-link changes in real inputs.
         self.update_json('inputs/identity.json', lambda value: value.update(support_email=None, store_url=None))
-        self.update_json('inputs/policy.json', lambda value: value.update(privacy_approved=False, screenshots_approved=False))
+        self.update_json('inputs/policy.json', lambda value: value.update(privacy_approved=False, screenshots_approved=False,
+            analytics_retention='', policy_date=''))
         self.update_json('inputs/screenshots.json', lambda value: [asset.update(publication_ready=False) for asset in value['assets'].values()])
 
     def run_build(self, *args, succeeds=True):
@@ -42,7 +43,7 @@ class WebsiteBuildTests(unittest.TestCase):
         self.update_json('inputs/policy.json', lambda value: value.update(
             privacy_approved=True, screenshots_approved=True, hosting_provider='Fixture host',
             hosting_log_retention='Fixture policy: seven days.', support_retention='Fixture policy: thirty days.',
-            analytics_retention='Fixture period'))
+            analytics_retention='Fixture period', policy_date='2000-01-01'))
         self.update_json('inputs/screenshots.json', lambda value: [asset.update(publication_ready=True) for asset in value['assets'].values()])
         self.update_json('inputs/screenshots.json', lambda value: [asset['frame'].update(publication_ready=True) for asset in value['assets'].values() if asset.get('frame')])
 
@@ -61,6 +62,8 @@ class WebsiteBuildTests(unittest.TestCase):
         result = self.run_build('--publish-check', succeeds=False)
         self.assertIn('identity.support_email', result)
         self.assertIn('policy.privacy_approved', result)
+        self.assertIn('policy.analytics_retention', result)
+        self.assertIn('policy.policy_date', result)
         self.assertIn('assets.mac.publication_ready', result)
         self.assertFalse((self.web / 'build').exists())
 
