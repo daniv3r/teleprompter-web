@@ -26,8 +26,9 @@ and [GitHub retention policy](https://docs.github.com/en/site-policy/privacy-pol
 
 The owner chose to retain support emails and attachments while resolving the request, then delete
 them within 30 days after resolution. This is an inbox-handling policy, not an automated website
-deletion feature. Owner approval is recorded for current privacy text, screenshots, and device
-artwork. It does not create new app runtime or final-build verification evidence.
+deletion feature. Owner approval is recorded for screenshots and device
+artwork; approval of the version 1.2 privacy text is pending. These approvals do not create new app
+runtime or final-build verification evidence.
 
 ## Identity snapshot
 
