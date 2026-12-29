@@ -60,7 +60,7 @@ def publication_gaps(identity, policy, manifest):
     ) if not identity.get(key)]
     if identity.get('name_confirmed') is not True:
         missing.append('identity.name_confirmed')
-    for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'policy_date'):
+    for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'analytics_retention', 'policy_date'):
         if not policy.get(key):
             missing.append(f'policy.{key}')
     for key in ('privacy_approved', 'screenshots_approved'):
@@ -182,6 +182,7 @@ def build(identity, policy, manifest, output, screenshot_override=None):
     values['owner'] = escaped(identity.get('legal_owner') or 'Legal owner pending — preview only.')
     for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'policy_date'):
         values[key] = escaped(policy.get(key) or 'Pending owner confirmation — preview only.')
+    values['analytics_retention'] = escaped(policy.get('analytics_retention') or '[PERIOD]')
     values['privacy_note'] = ('<p class="document-notice">Draft policy: final app privacy review and owner approval are pending.</p>'
                               if policy.get('privacy_approved') is not True else '')
     store = identity.get('store_url')

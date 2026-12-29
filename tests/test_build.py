@@ -41,7 +41,8 @@ class WebsiteBuildTests(unittest.TestCase):
             territories=['PL'], legal_owner='Website Test Fixture', name_confirmed=True))
         self.update_json('inputs/policy.json', lambda value: value.update(
             privacy_approved=True, screenshots_approved=True, hosting_provider='Fixture host',
-            hosting_log_retention='Fixture policy: seven days.', support_retention='Fixture policy: thirty days.'))
+            hosting_log_retention='Fixture policy: seven days.', support_retention='Fixture policy: thirty days.',
+            analytics_retention='Fixture period'))
         self.update_json('inputs/screenshots.json', lambda value: [asset.update(publication_ready=True) for asset in value['assets'].values()])
         self.update_json('inputs/screenshots.json', lambda value: [asset['frame'].update(publication_ready=True) for asset in value['assets'].values() if asset.get('frame')])
 
