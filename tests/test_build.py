@@ -54,6 +54,7 @@ class WebsiteBuildTests(unittest.TestCase):
             text = (self.web / f'build/{page}.html').read_text()
             self.assertIn('noindex,nofollow', text)
             self.assertIn('Local preview', text)
+            self.assertIn('approval are pending' if page == 'privacy' else 'owner approval is pending', text)
         self.assertIn('Coming soon to the App Store', (self.web / 'build/index.html').read_text())
         self.run_build('--identity', str(self.web / 'inputs/identity.json'))
         self.run_build('--screenshot', '/missing/reader.png', succeeds=False)

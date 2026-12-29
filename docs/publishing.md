@@ -27,7 +27,7 @@ and [GitHub retention policy](https://docs.github.com/en/site-policy/privacy-pol
 The owner chose to retain support emails and attachments while resolving the request, then delete
 them within 30 days after resolution. This is an inbox-handling policy, not an automated website
 deletion feature. Owner approval is recorded for screenshots and device
-artwork; approval of the version 1.2 privacy, terms, and support text is pending. These approvals do not create new app
+artwork; approval of the version 1.2 home, privacy, terms, and support text is pending. These approvals do not create new app
 runtime or final-build verification evidence.
 
 ## Identity snapshot
@@ -81,7 +81,7 @@ The second command must pass before publication. Keep these inputs reviewed and 
   until the date of publication of changed text is set.
   Do not invent a hosting retention period or treat it as controlled by this website.
 - `privacy_approved` records owner policy approval; app verification evidence remains separate.
-- `terms_approved` records owner approval of the Terms and Support text.
+- `terms_approved` records owner approval of the Home, Terms, and Support text.
 - Per-asset and per-frame `publication_ready`, plus `screenshots_approved`, after publication review.
 
 A store URL is optional for a prelaunch website. Add it to Docs only after verifying the app listing
