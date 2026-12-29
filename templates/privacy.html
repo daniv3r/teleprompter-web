@@ -5,7 +5,7 @@
   $privacy_note
   <section><h2>Who is responsible</h2><p>$owner</p><p>For privacy questions or support-message deletion requests, contact: $contact</p></section>
   <section><h2>Scripts and reading preferences</h2>
-    <p>$name stores your scripts, cards, reading preferences, and unfinished rehearsal positions locally on your device. There is no account to create, and this release does not sync scripts between devices.</p>
+    <p>$name stores your scripts, cards, reading preferences, unfinished rehearsal positions, rehearsal history, and card timings locally on your device. There is no account to create, and this release does not sync scripts between devices.</p>
     <p>Manual reading works offline. Word highlighting runs at your selected pace without sending your script to a timing service.</p>
   </section>
   <section><h2>Microphone and speech</h2>
@@ -20,9 +20,11 @@
   </section>
   <section><h2>Optional app analytics and crash reports</h2>
     <p>In versions that offer these settings, sharing is off until you choose to enable it. You can change either choice in Settings → Privacy at any time. Your choice does not affect access to the app or paid features.</p>
-    <p>Usage analytics help us improve onboarding, the reader, recording, and Pro. When enabled, Speech Deck sends feature events and basic app and device details to PostHog in the EU. An installation identifier lets us count repeat use. A purchase event can include the plan you selected.</p>
-    <p>Crash reporting is a separate choice. When enabled, Speech Deck can send crash information such as the app version, operating system, and stack frames to PostHog in the EU. Stack frames show where the app stopped. We use this information to diagnose crashes.</p>
+    <p>Usage analytics help us improve onboarding, the reader, recording, and Pro. When enabled, Speech Deck sends feature events and basic app and device details to PostHog in the EU. Device details include the device model, operating system, app version, language, time zone, screen size, and connection type. A session identifier groups events from one use of the app. An installation identifier lets us count repeat use. A purchase event can include the plan you selected. We also record when the Pro screen is shown or closed, and when a purchase is completed, restored, or fails.</p>
+    <p>There is one exception. If you have not yet chosen whether to share usage analytics, the app may show you a one-time usage analytics card when you open it after the welcome screens. It counts when the card is shown and whether you tap Share or Not now. These counts are sent to PostHog in the EU even if you do not turn analytics on. They include the platform, the device type (iPhone, iPad, or Mac), and the main OS version. They do not include an installation identifier, your name, or your account. Your IP address is used to deliver the message and is not stored with it.</p>
+    <p>Crash reporting is a separate choice. When enabled, Speech Deck can send crash information such as the app version, operating system, and stack frames to PostHog in the EU. Each report also includes the installation identifier and the device details listed above. Stack frames show where the app stopped. Crash messages and file paths are removed before a report is sent. We use this information to diagnose crashes.</p>
     <p>These reports do not include scripts, script titles, transcripts, audio, video, payment receipts, or transaction IDs. We use the information to improve Speech Deck. We do not use it for advertising or cross-app tracking.</p>
+    <p>PostHog is set to keep usage analytics, including the card counts, and crash reports for $analytics_retention. Older data is then deleted, but not immediately, and backup copies can remain for a short time.</p>
     <p>Turning sharing off stops future reporting for that option and discards queued reports on your device. It does not remove reports that PostHog already received. Contact us at the address above to ask about retention or request deletion. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a>.</p>
   </section>
   <section><h2>This website</h2>
@@ -36,6 +38,6 @@
     <p>You do not need to send your scripts. Please avoid sharing sensitive information.</p>
     <dl class="policy-details"><div><dt>Support-message retention</dt><dd>$support_retention</dd></div><div><dt>Contact</dt><dd>$contact</dd></div></dl>
   </section>
-  <section><h2>Deleting your data</h2><p>Delete individual scripts from the library, or use Delete All Scripts in Settings to remove scripts and their rehearsal positions. These actions require confirmation.</p><p>To request deletion of support messages, contact the address above. Device backups and Apple-managed diagnostics are controlled by the relevant device settings and Apple services.</p></section>
+  <section><h2>Deleting your data</h2><p>Delete individual scripts from the library, or use Delete All Scripts in Settings to remove scripts, their rehearsal positions, rehearsal history, and card timings. These actions require confirmation.</p><p>To request deletion of support messages, contact the address above. Device backups and Apple-managed diagnostics are controlled by the relevant device settings and Apple services.</p></section>
   <section><h2>Changes to this policy</h2><p>When the app or the way information is handled changes, this page will be updated with a new policy date.</p></section>
 </article>

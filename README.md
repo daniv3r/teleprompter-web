@@ -21,7 +21,8 @@ python3 -m unittest discover -s tests -v
 python3 build.py --publish-check
 ```
 
-Public contact details and owner approvals were recorded on October 17, 2026. Publication checks
+Public contact details and owner approvals were recorded on October 17, 2026; the version 1.2
+text was approved on December 29, 2026. Publication checks
 validate those inputs before deployment. Incomplete inputs show a preview banner and ask search
 engines not to index the site. Nothing publishes on a normal build or Git push.
 

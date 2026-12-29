@@ -23,7 +23,7 @@ PAGES = {
     'index.html': ('Practice your next talk', 'Add your script and read it at your own speed on iPhone, iPad, and Mac.'),
     'support.html': ('Support', 'Get started with Speech Deck, adjust reading settings, resume a rehearsal, and find help.'),
     'privacy.html': ('Privacy', 'How Speech Deck handles scripts, reading preferences, diagnostics, website requests, and support messages.'),
-    'terms.html': ('Terms of use', 'Read the terms for the free first release of Speech Deck and learn about local script storage.'),
+    'terms.html': ('Terms of use', 'Read the terms of Speech Deck, including the Pro subscription, renewal, and local script storage.'),
 }
 
 
@@ -60,10 +60,10 @@ def publication_gaps(identity, policy, manifest):
     ) if not identity.get(key)]
     if identity.get('name_confirmed') is not True:
         missing.append('identity.name_confirmed')
-    for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'policy_date'):
+    for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'analytics_retention', 'policy_date'):
         if not policy.get(key):
             missing.append(f'policy.{key}')
-    for key in ('privacy_approved', 'screenshots_approved'):
+    for key in ('privacy_approved', 'terms_approved', 'screenshots_approved'):
         if policy.get(key) is not True:
             missing.append(f'policy.{key}')
     for name, asset in manifest['assets'].items():
@@ -182,9 +182,12 @@ def build(identity, policy, manifest, output, screenshot_override=None):
     values['owner'] = escaped(identity.get('legal_owner') or 'Legal owner pending — preview only.')
     for key in ('hosting_provider', 'hosting_log_retention', 'support_retention', 'policy_date'):
         values[key] = escaped(policy.get(key) or 'Pending owner confirmation — preview only.')
+    values['analytics_retention'] = escaped(policy.get('analytics_retention') or '[PERIOD]')
     values['privacy_note'] = ('<p class="document-notice">Draft policy: final app privacy review and owner approval are pending.</p>'
                               if policy.get('privacy_approved') is not True else '')
     store = identity.get('store_url')
+    values['terms_note'] = ('<p class="document-notice">Draft: owner approval is pending.</p>'
+                            if policy.get('terms_approved') is not True else '')
     values['availability'] = (f'<a class="store-link" href="{escaped(store)}">View on the App Store</a>' if store
                                else '<p class="availability">Coming soon to the App Store</p>')
     values['reader_image'] = screenshot(manifest, 'reader', 'iPhone reader with a blue active word and pause, reset, and reading settings controls.', '(max-width: 760px) 256px, 260px', True)
